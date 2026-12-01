@@ -12,15 +12,16 @@ from cloudsec import config
 
 def save_case(store, record):
     """Save a confirmed case."""
-    # TODO 2.1: notebook 2
-    raise NotImplementedError("TODO 2.1 (notebook 2)")
+    store.put(config.PAST_CASES, str(uuid.uuid4()), record)
 
 
 @tool
 def find_past_cases(runtime: ToolRuntime) -> str:
     """Read the past cases that a person has confirmed."""
-    # TODO 2.1: notebook 2
-    raise NotImplementedError("TODO 2.1 (notebook 2)")
+    items = runtime.store.search(config.PAST_CASES, limit=30)
+    if not items:
+        return "No past cases."
+    return "\n\n".join("\n".join(f"{name}: {value}" for name, value in item.value.items()) for item in items)
 
 
 def load_past_cases(store):
@@ -34,5 +35,10 @@ def load_past_cases(store):
 
 def open_database(url):
     """Connect to Supabase. Returns the pool, and a checkpointer and a store that share it."""
-    # TODO 2.3: notebook 2
-    raise NotImplementedError("TODO 2.3 (notebook 2)")
+    pool = ConnectionPool(url, kwargs={"autocommit": True, "prepare_threshold": 0}, open=True)
+    pool.wait(timeout=10)
+    checkpointer = PostgresSaver(pool)
+    store = PostgresStore(pool)
+    checkpointer.setup()
+    store.setup()
+    return pool, checkpointer, store
