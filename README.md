@@ -23,7 +23,7 @@ Stack: LangGraph, Gemini, Supabase Postgres (checkpointer and store), FastAPI an
 - **Persistence.** `PostgresSaver` and `PostgresStore` share one connection pool, so waiting requests and memory survive a restart or a redeploy.
 - **Memory.** `find_past_cases` reads up to 30 confirmed cases from the store through `ToolRuntime`. The agent has no tool for writing to memory.
 
-## TODO 3.1: what did you find?
+## Does memory help?
 
 Measured on 12 evaluation folders, two runs per folder for each version, with every request approved.
 
